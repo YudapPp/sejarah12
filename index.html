@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Sejarah - Tryout Kelas 12</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--warning);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(52, 152, 219, 0.9)), url('https://images.unsplash.com/photo-1544716278-e513176f20b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .topics {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .topic-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .topic-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem;
+        }
+        
+        .topic-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .topic-content {
+            padding: 1.5rem;
+        }
+        
+        .topic-content ul {
+            list-style-position: inside;
+            margin-bottom: 1rem;
+        }
+        
+        .topic-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .soal-counter {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .materi-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .materi-content {
+            margin-top: 1.5rem;
+        }
+        
+        .materi-content h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.8rem;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .materi-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 1rem;
+            border-left: 4px solid var(--warning);
+            margin: 1.5rem 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .soal-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .soal-container {
+            margin-top: 1.5rem;
+        }
+        
+        .soal-item {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .soal-item:last-child {
+            border-bottom: none;
+        }
+        
+        .soal-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .pilihan {
+            margin-bottom: 0.8rem;
+        }
+        
+        .pilihan label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .pilihan label:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .pilihan input {
+            margin-right: 10px;
+        }
+        
+        .btn-check {
+            background-color: var(--secondary);
+            margin-top: 1rem;
+        }
+        
+        .btn-check:hover {
+            background-color: #2980b9;
+        }
+        
+        .hasil {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .benar {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .salah {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .pembahasan {
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .active-topic {
+            display: block;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <span>SejarahKu</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Beranda</a></li>
+                    <li><a href="#" onclick="showSection('materi')">Materi</a></li>
+                    <li><a href="#" onclick="showSection('latihan')">Latihan Soal</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Beranda -->
+        <section id="home" class="active-topic">
+            <div class="hero">
+                <h1>Persiapan Tryout 1 Sejarah Kelas 12</h1>
+                <p>Pelajari materi sejarah lengkap berdasarkan kisi-kisi tryout dan uji pemahaman Anda dengan latihan soal interaktif. Siapkan diri Anda untuk menghadapi ujian dengan lebih percaya diri.</p>
+                <a href="#" class="btn" onclick="showSection('materi')">Mulai Belajar</a>
+                <a href="#" class="btn btn-outline" onclick="showSection('latihan')">Latihan Soal</a>
+            </div>
+            
+            <div class="topics">
+                <h2 class="section-title">Topik Pembelajaran</h2>
+                <div class="topics-grid">
+                    <!-- Konsep Dasar Sejarah -->
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-book"></i> Konsep Dasar Sejarah</h3>
+                            <div class="soal-counter">7 Soal</div>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami pengertian, ruang lingkup, dan posisi manusia dalam sejarah.</p>
+                            <ul>
+                                <li>Pengertian sejarah menurut para ahli</li>
+                                <li>Posisi manusia dalam sejarah</li>
+                                <li>Etimologi kata sejarah</li>
+                                <li>Dimensi ruang (spasial)</li>
+                            </ul>
+                            <a href="#" class="btn" onclick="showMateri('konsep-dasar')">Pelajari Materi</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Metodologi Sejarah -->
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-search"></i> Metodologi Sejarah</h3>
+                            <div class="soal-counter">8 Soal</div>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami metode penelitian, periodisasi, dan jenis sumber sejarah.</p>
+                            <ul>
+                                <li>Tujuan periodisasi</li>
+                                <li>Metode penelitian sejarah</li>
+                                <li>Sumber sejarah</li>
+                                <li>Historiografi</li>
+                            </ul>
+                            <a href="#" class="btn" onclick="showMateri('metodologi')">Pelajari Materi</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pengaruh Hindu-Buddha -->
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-torii-gate"></i> Pengaruh Hindu-Buddha</h3>
+                            <div class="soal-counter">14 Soal</div>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami pengaruh kebudayaan Hindu-Buddha di Indonesia.</p>
+                            <ul>
+                                <li>Kerajaan Hindu-Buddha</li>
+                                <li>Akulturasi budaya</li>
+                                <li>Peninggalan sejarah</li>
+                                <li>Perkembangan pendidikan</li>
+                            </ul>
+                            <a href="#" class="btn" onclick="showMateri('hindu-buddha')">Pelajari Materi</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Pengaruh Islam -->
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-mosque"></i> Pengaruh Islam</h3>
+                            <div class="soal-counter">6 Soal</div>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami proses masuk dan pengaruh Islam di Indonesia.</p>
+                            <ul>
+                                <li>Teori masuknya Islam</li>
+                                <li>Kerajaan Islam</li>
+                                <li>Pengaruh pada politik & sosial</li>
+                                <li>Akulturasi budaya</li>
+                            </ul>
+                            <a href="#" class="btn" onclick="showMateri('islam')">Pelajari Materi</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Kolonialisme & Imperialisme -->
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-ship"></i> Kolonialisme & Imperialisme</h3>
+                            <div class="soal-counter">10 Soal</div>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami latar belakang dan dampak kolonialisme Barat.</p>
+                            <ul>
+                                <li>Faktor 3G</li>
+                                <li>Teori merkantilisme</li>
+                                <li>Penjelajahan samudera</li>
+                                <li>Kedatangan bangsa Barat</li>
+                            </ul>
+                            <a href="#" class="btn" onclick="showMateri('kolonial')">Pelajari Materi</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materi Pembelajaran -->
+        <section id="materi" class="hidden">
+            <div class="materi-section">
+                <h2 class="section-title">Materi Pembelajaran</h2>
+                <div class="progress-text">Pilih topik untuk mempelajari materi</div>
+                <div class="progress-bar">
+                    <div class="progress" id="materi-progress"></div>
+                </div>
+                
+                <div class="topics-grid">
+                    <div class="topic-card" onclick="showMateri('konsep-dasar')">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-book"></i> Konsep Dasar Sejarah</h3>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami pengertian, ruang lingkup, dan posisi manusia dalam sejarah.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="showMateri('metodologi')">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-search"></i> Metodologi Sejarah</h3>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami metode penelitian, periodisasi, dan jenis sumber sejarah.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="showMateri('hindu-buddha')">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-torii-gate"></i> Pengaruh Hindu-Buddha</h3>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami pengaruh kebudayaan Hindu-Buddha di Indonesia.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="showMateri('islam')">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-mosque"></i> Pengaruh Islam</h3>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami proses masuk dan pengaruh Islam di Indonesia.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="topic-card" onclick="showMateri('kolonial')">
+                        <div class="topic-header">
+                            <h3><i class="fas fa-ship"></i> Kolonialisme & Imperialisme</h3>
+                        </div>
+                        <div class="topic-content">
+                            <p>Memahami latar belakang dan dampak kolonialisme Barat.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Materi: Konsep Dasar Sejarah -->
+                <div id="materi-konsep-dasar" class="materi-content hidden">
+                    <h2>Konsep Dasar Sejarah</h2>
+                    <p>Sejarah berasal dari kata Arab <strong>"syajarotun"</strong> yang berarti pohon. Dalam konteks sejarah, pohon melambangkan silsilah, keturunan, asal-usul, atau riwayat.</p>
+                    
+                    <h3>Pengertian Sejarah Menurut Para Ahli</h3>
+                    <p><strong>1. Herodotus</strong> (Bapak Sejarah): Sejarah adalah cerita tentang peristiwa masa lalu yang disusun berdasarkan penyelidikan.</p>
+                    <p><strong>2. Ibnu Khaldun</strong>: Sejarah adalah catatan tentang masyarakat umat manusia atau peradaban dunia, tentang perubahan-perubahan yang terjadi pada watak masyarakat itu.</p>
+                    <p><strong>3. R. Moh. Ali</strong>: Sejarah adalah keseluruhan perubahan dan kejadian-kejadian yang telah terjadi.</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Penting:</strong> Sejarah sebagai ilmu memiliki ciri-ciri: empiris, memiliki objek, memiliki teori, memiliki metode, dan bersifat sistematis.</p>
+                    </div>
+                    
+                    <h3>Posisi Manusia dalam Sejarah</h3>
+                    <p>Manusia memiliki peran ganda dalam sejarah:</p>
+                    <ul>
+                        <li><strong>Sebagai Subjek:</strong> Manusia sebagai pelaku sejarah yang menyebabkan terjadinya peristiwa.</li>
+                        <li><strong>Sebagai Objek:</strong> Manusia sebagai yang mengalami atau terkena dampak dari peristiwa sejarah.</li>
+                    </ul>
+                    
+                    <h3>Dimensi Ruang (Spasial) dan Waktu (Temporal)</h3>
+                    <p><strong>Dimensi spasial</strong> berkaitan dengan tempat terjadinya peristiwa sejarah, sedangkan <strong>dimensi temporal</strong> berkaitan dengan waktu terjadinya peristiwa.</p>
+                    
+                    <h3>Tujuan Periodisasi Sejarah</h3>
+                    <p>Periodisasi bertujuan untuk:</p>
+                    <ul>
+                        <li>Memudahkan pemahaman dan pembelajaran sejarah</li>
+                        <li>Mengelompokkan peristiwa berdasarkan ciri-ciri tertentu</li>
+                        <li>Memahami perkembangan masyarakat dari waktu ke waktu</li>
+                    </ul>
+                </div>
+                
+                <!-- Materi: Metodologi Sejarah -->
+                <div id="materi-metodologi" class="materi-content hidden">
+                    <h2>Metodologi Sejarah</h2>
+                    <p>Metodologi sejarah adalah cara atau metode yang digunakan untuk meneliti dan merekonstruksi peristiwa masa lalu.</p>
+                    
+                    <h3>Tahapan Penelitian Sejarah</h3>
+                    <p><strong>1. Heuristik</strong>: Tahap pengumpulan sumber sejarah (primer dan sekunder).</p>
+                    <p><strong>2. Kritik/Verifikasi</strong>: Tahap menilai keaslian dan keabsahan sumber (kritik ekstern dan intern).</p>
+                    <p><strong>3. Interpretasi</strong>: Tahap menafsirkan fakta-fakta sejarah.</p>
+                    <p><strong>4. Historiografi</strong>: Tahap penulisan sejarah.</p>
+                    
+                    <h3>Jenis Sumber Sejarah</h3>
+                    <p><strong>1. Berdasarkan wujud:</strong></p>
+                    <ul>
+                        <li><strong>Sumber benda:</strong> Candi, prasasti, patung, artefak</li>
+                        <li><strong>Sumber tertulis:</strong> Dokumen, naskah, surat kabar</li>
+                        <li><strong>Sumber lisan:</strong> Tradisi lisan, cerita rakyat</li>
+                    </ul>
+                    
+                    <p><strong>2. Berdasarkan urutan penyampaian:</strong></p>
+                    <ul>
+                        <li><strong>Sumber primer:</strong> Sumber dari pelaku atau saksi mata</li>
+                        <li><strong>Sumber sekunder:</strong> Sumber dari pihak yang tidak langsung terlibat</li>
+                        <li><strong>Sumber tersier:</strong> Sumber yang merangkum sumber primer dan sekunder</li>
+                    </ul>
+                    
+                    <h3>Historiografi</h3>
+                    <p><strong>Historiografi Tradisional:</strong> Penulisan sejarah yang bercorak mitos, legenda, dan unsur magis. Contoh: Babad, hikayat.</p>
+                    <p><strong>Historiografi Modern:</strong> Penulisan sejarah dengan metode ilmiah, kritis, dan objektif.</p>
+                </div>
+                
+                <!-- Materi: Pengaruh Hindu-Buddha -->
+                <div id="materi-hindu-buddha" class="materi-content hidden">
+                    <h2>Pengaruh Hindu-Buddha di Indonesia</h2>
+                    <p>Kebudayaan Hindu-Buddha masuk ke Indonesia sekitar abad ke-4 Masehi dan mempengaruhi berbagai aspek kehidupan.</p>
+                    
+                    <h3>Teori Masuknya Hindu-Buddha ke Indonesia</h3>
+                    <p><strong>1. Teori Brahmana:</strong> Dibawa oleh kaum Brahmana atas undangan penguasa lokal.</p>
+                    <p><strong>2. Teori Ksatria:</strong> Dibawa oleh kaum ksatria (bangsawan) India yang melarikan diri atau mengadakan ekspedisi.</p>
+                    <p><strong>3. Teori Waisya:</strong> Dibawa oleh pedagang India yang berinteraksi dengan penduduk lokal.</p>
+                    <p><strong>4. Teori Arus Balik:</strong> Dibawa oleh orang Indonesia yang belajar ke India kemudian kembali menyebarkan ajaran.</p>
+                    
+                    <h3>Kerajaan-Kerajaan Hindu-Buddha di Indonesia</h3>
+                    <p><strong>1. Kerajaan Kutai</strong> (Hindu): Kerajaan tertua di Indonesia (abad ke-4), terletak di Kalimantan Timur.</p>
+                    <p><strong>2. Kerajaan Tarumanegara</strong> (Hindu): Terletak di Jawa Barat (abad ke-5).</p>
+                    <p><strong>3. Kerajaan Sriwijaya</strong> (Buddha): Kerajaan maritim terbesar (abad ke-7 sampai 14), berpusat di Palembang.</p>
+                    <p><strong>4. Kerajaan Majapahit</strong> (Hindu): Kerajaan terbesar di Nusantara (1293-1500), mencapai puncak kejayaan di bawah Hayam Wuruk dan Gajah Mada.</p>
+                    
+                    <h3>Peninggalan Kebudayaan Hindu-Buddha</h3>
+                    <p><strong>1. Candi:</strong> Candi Hindu (contoh: Prambanan) dan Candi Buddha (contoh: Borobudur).</p>
+                    <p><strong>2. Prasasti:</strong> Tulisan pada batu atau logam, contoh: Prasasti Yupa (Kutai), Prasasti Talang Tuo (Sriwijaya).</p>
+                    <p><strong>3. Kesusastraan:</strong> Kitab-kitab seperti Mahabharata, Ramayana, Negarakertagama, Sutasoma.</p>
+                    
+                    <div class="highlight">
+                        <p><strong>Bhinneka Tunggal Ika:</strong> Semboyan ini berasal dari Kitab Sutasoma karya Mpu Tantular, yang berarti "Berbeda-beda tetapi tetap satu".</p>
+                    </div>
+                </div>
+                
+                <!-- Materi: Pengaruh Islam -->
+                <div id="materi-islam" class="materi-content hidden">
+                    <h2>Pengaruh Islam di Indonesia</h2>
+                    <p>Islam masuk ke Indonesia sekitar abad ke-7 Masehi dan berkembang pesat pada abad ke-13.</p>
+                    
+                    <h3>Teori Masuknya Islam ke Indonesia</h3>
+                    <p><strong>1. Teori Gujarat:</strong> Islam dibawa oleh pedagang dari Gujarat (India) pada abad ke-13. Bukti: Corak batu nisan di Samudera Pasai mirip dengan batu nisan di Gujarat.</p>
+                    <p><strong>2. Teori Arab/Mekah:</strong> Islam dibawa langsung oleh pedagang Arab pada abad ke-7.</p>
+                    <p><strong>3. Teori Persia:</strong> Islam dibawa oleh pedagang dari Persia (Iran).</p>
+                    <p><strong>4. Teori Cina:</strong> Islam dibawa oleh pedagang dan pelaut Cina.</p>
+                    
+                    <h3>Kerajaan-Kerajaan Islam di Indonesia</h3>
+                    <p><strong>1. Samudera Pasai:</strong> Kerajaan Islam pertama di Indonesia (abad ke-13).</p>
+                    <p><strong>2. Demak:</strong> Kerajaan Islam pertama di Jawa (abad ke-15), didirikan oleh Raden Patah.</p>
+                    <p><strong>3. Mataram Islam:</strong> Kerajaan Islam di Jawa Tengah (abad ke-16).</p>
+                    <p><strong>4. Banten dan Cirebon:</strong> Kerajaan Islam di Jawa Barat.</p>
+                    
+                    <h3>Pengaruh Islam pada Berbagai Bidang</h3>
+                    <p><strong>1. Politik:</strong> Perubahan konsep raja dari "dewa-raja" (Hindu-Buddha) menjadi "khalifah" (wakil Allah di bumi).</p>
+                    <p><strong>2. Sosial:</strong> Penghapusan sistem kasta yang ada pada masa Hindu-Buddha.</p>
+                    <p><strong>3. Budaya:</strong> Berkembangnya seni kaligrafi, arsitektur masjid (contoh: Masjid Demak), dan sastra Islam.</p>
+                    <p><strong>4. Pendidikan:</strong> Berkembangnya pesantren dan madrasah sebagai lembaga pendidikan Islam.</p>
+                </div>
+                
+                <!-- Materi: Kolonialisme & Imperialisme -->
+                <div id="materi-kolonial" class="materi-content hidden">
+                    <h2>Kolonialisme dan Imperialisme Barat</h2>
+                    <p>Kolonialisme dan imperialisme Barat di Indonesia dimulai dengan kedatangan Portugis pada abad ke-16.</p>
+                    
+                    <h3>Latar Belakang Kolonialisme dan Imperialisme</h3>
+                    <p><strong>1. Faktor 3G:</strong></p>
+                    <ul>
+                        <li><strong>Gold</strong> (Kekayaan): Mencari sumber daya alam dan rempah-rempah</li>
+                        <li><strong>Glory</strong> (Kejayaan): Mencapai kejayaan dan keunggulan atas bangsa lain</li>
+                        <li><strong>Gospel</strong> (Penyebaran Agama): Menyebarkan agama Kristen</li>
+                    </ul>
+                    
+                    <p><strong>2. Jatuhnya Konstantinopel (1453):</strong> Kota ini jatuh ke tangan Turki Utsmani, mengganggu jalur perdagangan rempah-rempah dari Timur ke Eropa.</p>
+                    
+                    <p><strong>3. Teori Merkantilisme:</strong> Teori ekonomi yang menyatakan bahwa kesejahteraan suatu negara ditentukan oleh jumlah logam mulia (emas dan perak) yang dimiliki.</p>
+                    
+                    <h3>Penjelajahan Samudera Bangsa Eropa</h3>
+                    <p><strong>1. Portugis:</strong></p>
+                    <ul>
+                        <li>Bartolomeu Dias: Menemukan Tanjung Harapan (1488)</li>
+                        <li>Vasco da Gama: Sampai di India (1498)</li>
+                        <li>Alfonso de Albuquerque: Menguasai Malaka (1511)</li>
+                    </ul>
+                    
+                    <p><strong>2. Spanyol:</strong></p>
+                    <ul>
+                        <li>Christopher Columbus: Menemukan Benua Amerika (1492)</li>
+                        <li>Magellan-Elcano: Melakukan pelayaran keliling dunia pertama (1519-1522)</li>
+                    </ul>
+                    
+                    <p><strong>3. Belanda:</strong></p>
+                    <ul>
+                        <li>Cornelis de Houtman: Sampai di Banten (1596)</li>
+                        <li>VOC (Vereenigde Oostindische Compagnie): Didirikan tahun 1602</li>
+                    </ul>
+                    
+                    <h3>Sistem Ekonomi Kolonial</h3>
+                    <p><strong>1. Monopoli:</strong> Menguasai perdagangan rempah-rempah.</p>
+                    <p><strong>2. Cultuurstelsel (Sistem Tanam Paksa):</strong> Diberlakukan oleh Gubernur Jenderal Van den Bosch (1830).</p>
+                    <p><strong>3. Politik Pintu Terbuka:</strong> Membuka Indonesia untuk modal swasta asing (1870).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latihan Soal -->
+        <section id="latihan" class="hidden">
+            <div class="soal-section">
+                <h2 class="section-title">Latihan Soal</h2>
+                <div class="progress-text">Jawab soal-soal berikut untuk menguji pemahaman Anda</div>
+                <div class="progress-bar">
+                    <div class="progress" id="soal-progress"></div>
+                </div>
+                
+                <div class="soal-container" id="soal-container">
+                    <!-- Soal akan dimuat melalui JavaScript -->
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn" onclick="checkAllAnswers()">Periksa Semua Jawaban</button>
+                    <button class="btn" onclick="resetAnswers()" style="background-color: var(--warning); margin-left: 10px;">Ulangi Latihan</button>
+                </div>
+                
+                <div id="score-container" style="text-align: center; margin-top: 2rem; display: none;">
+                    <h3>Skor Anda: <span id="score">0</span> dari <span id="total-soal">0</span></h3>
+                    <p id="score-message"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <span>SejarahKu</span>
+            </div>
+            <p>Website pembelajaran sejarah untuk persiapan tryout kelas 12</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 SejarahKu. Semua hak dilindungi. | Berdasarkan Kisi-kisi Tryout 1 Kelas 12
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data soal berdasarkan kisi-kisi
+        const soalData = [
+            // Konsep Dasar Sejarah (7 soal)
+            {
+                id: 1,
+                topik: "konsep-dasar",
+                soal: "Tokoh yang mengemukakan pengertian sejarah sebagai ilmu yang disusun atas hasil penyelidikan peristiwa yang dibuktikan kenyataan adalah...",
+                pilihan: ["Ibnu Khaldun", "Herodotus", "R. Moh. Ali", "Thomas Carlyle"],
+                jawaban: 1,
+                pembahasan: "Herodotus, yang dikenal sebagai Bapak Sejarah, mendefinisikan sejarah sebagai hasil penyelidikan terhadap peristiwa-peristiwa yang terjadi di masa lalu."
+            },
+            {
+                id: 2,
+                topik: "konsep-dasar",
+                soal: "Salah satu tujuan utama pembuatan periodisasi sejarah adalah...",
+                pilihan: ["Mengaburkan fakta sejarah", "Memudahkan pemahaman sejarah", "Memperbanyak jumlah peristiwa sejarah", "Mengubah kronologi sejarah"],
+                jawaban: 1,
+                pembahasan: "Periodisasi bertujuan untuk memudahkan pemahaman dan pembelajaran sejarah dengan mengelompokkan peristiwa-peristiwa berdasarkan ciri-ciri tertentu."
+            },
+            {
+                id: 6,
+                topik: "konsep-dasar",
+                soal: "Posisi manusia dalam sejarah sebagai subjek sekaligus objek berarti...",
+                pilihan: ["Manusia hanya sebagai penonton peristiwa", "Manusia sebagai pelaku dan yang mengalami peristiwa", "Manusia tidak memiliki peran dalam sejarah", "Manusia hanya sebagai pencatat peristiwa"],
+                jawaban: 1,
+                pembahasan: "Sebagai subjek, manusia adalah pelaku sejarah yang menyebabkan terjadinya peristiwa. Sebagai objek, manusia adalah yang mengalami atau terkena dampak dari peristiwa sejarah."
+            },
+            {
+                id: 9,
+                topik: "konsep-dasar",
+                soal: "Kata 'sejarah' berasal dari bahasa Arab 'syajarotun' yang berarti...",
+                pilihan: ["Peristiwa", "Waktu", "Pohon", "Cerita"],
+                jawaban: 2,
+                pembahasan: "Kata 'sejarah' berasal dari bahasa Arab 'syajarotun' yang berarti pohon. Dalam konteks sejarah, pohon melambangkan silsilah, keturunan, asal-usul, atau riwayat."
+            },
+            {
+                id: 10,
+                topik: "konsep-dasar",
+                soal: "Tokoh yang mendefinisikan sejarah sebagai catatan perubahan watak masyarakat umat manusia adalah...",
+                pilihan: ["Herodotus", "Ibnu Khaldun", "R. Moh. Ali", "Thomas Carlyle"],
+                jawaban: 1,
+                pembahasan: "Ibnu Khaldun dalam kitabnya 'Muqaddimah' mendefinisikan sejarah sebagai catatan tentang masyarakat umat manusia atau peradaban dunia, tentang perubahan-perubahan yang terjadi pada watak masyarakat itu."
+            },
+            {
+                id: 13,
+                topik: "konsep-dasar",
+                soal: "Istilah dimensi ruang dalam sejarah disebut juga dimensi...",
+                pilihan: ["Temporal", "Spasial", "Kronologis", "Sinkronik"],
+                jawaban: 1,
+                pembahasan: "Dimensi ruang dalam sejarah disebut juga dimensi spasial, yang berkaitan dengan tempat terjadinya peristiwa sejarah."
+            },
+            {
+                id: 16,
+                topik: "konsep-dasar",
+                soal: "Alasan sejarah tidak dapat dipisahkan dari kehidupan manusia karena...",
+                pilihan: ["Sejarah hanya mencatat peristiwa alam", "Manusia sebagai subjek peristiwa sejarah", "Sejarah hanya mempelajari benda-benda purba", "Sejarah tidak ada hubungannya dengan manusia"],
+                jawaban: 1,
+                pembahasan: "Sejarah tidak dapat dipisahkan dari kehidupan manusia karena manusia adalah subjek (pelaku) dan objek (yang mengalami) peristiwa sejarah."
+            },
+            
+            // Metodologi Sejarah (8 soal)
+            {
+                id: 7,
+                topik: "metodologi",
+                soal: "Fosil dapat didefinisikan sebagai...",
+                pilihan: ["Cerita rakyat dari masa lalu", "Sisa-sisa makhluk hidup yang telah membatu", "Tulisan kuno pada batu", "Benda pusaka peninggalan kerajaan"],
+                jawaban: 1,
+                pembahasan: "Fosil adalah sisa-sisa atau bekas-bekas makhluk hidup yang menjadi batu atau mineral. Fosil merupakan sumber sejarah penting untuk mempelajari kehidupan masa lalu."
+            },
+            {
+                id: 14,
+                topik: "metodologi",
+                soal: "Tahap pencarian dan pengumpulan sumber sejarah setelah pemilihan tema disebut...",
+                pilihan: ["Historiografi", "Interpretasi", "Heuristik", "Verifikasi"],
+                jawaban: 2,
+                pembahasan: "Heuristik adalah tahap dalam penelitian sejarah untuk mencari dan mengumpulkan sumber-sumber sejarah yang relevan dengan tema penelitian."
+            },
+            {
+                id: 15,
+                topik: "metodologi",
+                soal: "Contoh karya historiografi tradisional adalah...",
+                pilihan: ["Babad Tanah Jawi", "Sejarah Nasional Indonesia", "Api Sejarah karya Ahmad Mansur Suryanegara", "Indonesia dalam Arus Sejarah"],
+                jawaban: 0,
+                pembahasan: "Babad Tanah Jawi adalah contoh historiografi tradisional yang bercorak mitos, legenda, dan unsur magis, serta bertujuan untuk legitimasi penguasa."
+            },
+            {
+                id: 17,
+                topik: "metodologi",
+                soal: "Yang BUKAN merupakan ciri historiografi tradisional adalah...",
+                pilihan: ["Bersifat mitologis", "Mengandung unsur magis", "Menggunakan metode ilmiah", "Bertujuan legitimasi penguasa"],
+                jawaban: 2,
+                pembahasan: "Historiografi tradisional tidak menggunakan metode ilmiah seperti historiografi modern. Ciri-cirinya: bersifat mitologis, mengandung unsur magis, bertujuan legitimasi penguasa, dan bersifat regio-sentris."
+            },
+            {
+                id: 18,
+                topik: "metodologi",
+                soal: "Candi sebagai sumber sejarah dapat diklasifikasikan sebagai sumber berwujud...",
+                pilihan: ["Tertulis", "Lisan", "Benda", "Visual"],
+                jawaban: 2,
+                pembahasan: "Candi termasuk sumber sejarah berwujud benda (artefak) yang memberikan informasi tentang kepercayaan, teknologi, dan kehidupan masyarakat masa lalu."
+            },
+            {
+                id: 19,
+                topik: "metodologi",
+                soal: "Biografi dapat diartikan sebagai...",
+                pilihan: ["Cerita tentang suatu bangsa", "Riwayat hidup seseorang yang ditulis oleh orang lain", "Kumpulan peristiwa sejarah", "Cerita fiksi tentang masa lalu"],
+                jawaban: 1,
+                pembahasan: "Biografi adalah riwayat hidup seseorang yang ditulis oleh orang lain. Biografi termasuk sumber sejarah tertulis yang penting untuk memahami peran tokoh dalam peristiwa sejarah."
+            },
+            {
+                id: 34,
+                topik: "metodologi",
+                soal: "Sejarah tidak terpisah dari manusia karena...",
+                pilihan: ["Manusia menciptakan sejarah", "Sejarah terjadi tanpa campur tangan manusia", "Manusia hanya sebagai objek sejarah", "Sejarah hanya mencatat peristiwa alam"],
+                jawaban: 0,
+                pembahasan: "Sejarah tidak terpisah dari manusia karena manusia adalah subjek (pelaku) yang menciptakan sejarah melalui tindakan dan keputusannya."
+            },
+            {
+                id: 37,
+                topik: "metodologi",
+                soal: "Candi Borobudur sebagai sumber sejarah diklasifikasikan sebagai sumber...",
+                pilihan: ["Tertulis", "Lisan", "Benda", "Audio"],
+                jawaban: 2,
+                pembahasan: "Candi Borobudur termasuk sumber sejarah berwujud benda (artefak) peninggalan masa lalu yang memberikan informasi tentang peradaban Buddha di Indonesia."
+            },
+            
+            // Pengaruh Hindu-Buddha (14 soal)
+            {
+                id: 8,
+                topik: "hindu-buddha",
+                soal: "Agama yang lahir dari perpaduan budaya Dravida dan Aria adalah...",
+                pilihan: ["Islam", "Kristen", "Hindu", "Buddha"],
+                jawaban: 2,
+                pembahasan: "Agama Hindu lahir dari perpaduan budaya Dravida (penduduk asli India) dan Aria (bangsa pendatang dari Asia Tengah)."
+            },
+            {
+                id: 21,
+                topik: "hindu-buddha",
+                soal: "Setelah masuknya Islam, kedudukan raja berubah menjadi...",
+                pilihan: ["Dewa-Raja", "Khalifah", "Maharaja", "Prabu"],
+                jawaban: 1,
+                pembahasan: "Pada masa Islam, konsep kepemimpinan berubah dari 'dewa-raja' (masa Hindu-Buddha) menjadi 'khalifah' atau wakil Allah di bumi."
+            },
+            {
+                id: 22,
+                topik: "hindu-buddha",
+                soal: "Yang BUKAN merupakan bukti perkembangan pendidikan masa Hindu-Buddha adalah...",
+                pilihan: ["Pendirian asrama", "Penyelenggaraan pesantren", "Pembuatan prasasti", "Penyusunan kitab sastra"],
+                jawaban: 1,
+                pembahasan: "Pesantren adalah lembaga pendidikan Islam, bukan Hindu-Buddha. Bukti pendidikan Hindu-Buddha: pendirian asrama, pembuatan prasasti, penyusunan kitab sastra, dan pendirian candi sebagai pusat pendidikan."
+            },
+            {
+                id: 23,
+                topik: "hindu-buddha",
+                soal: "Alasan utama peradaban Hindu mudah diterima masyarakat Indonesia adalah...",
+                pilihan: ["Adanya persamaan budaya", "Paksaan dari penguasa India", "Ketidakcocokan dengan budaya lokal", "Tidak adanya budaya asli Indonesia"],
+                jawaban: 0,
+                pembahasan: "Peradaban Hindu mudah diterima karena adanya persamaan budaya (cultural affinity) antara India dan Indonesia, seperti kepercayaan animisme dan dinamisme."
+            },
+            {
+                id: 24,
+                topik: "hindu-buddha",
+                soal: "Huruf yang pertama kali dikenal bangsa Indonesia akibat masuknya kebudayaan India adalah...",
+                pilihan: ["Huruf Pallawa", "Huruf Latin", "Huruf Arab", "Huruf Mandarin"],
+                jawaban: 0,
+                pembahasan: "Huruf Pallawa dari India Selatan adalah huruf yang pertama kali dikenal di Indonesia, yang kemudian berkembang menjadi huruf-huruf Nusantara seperti Jawa Kuno, Sunda Kuno, dan Bali."
+            },
+            {
+                id: 25,
+                topik: "hindu-buddha",
+                soal: "Kerajaan Buddha terbesar di Indonesia adalah...",
+                pilihan: ["Kutai", "Tarumanegara", "Sriwijaya", "Majapahit"],
+                jawaban: 2,
+                pembahasan: "Kerajaan Sriwijaya adalah kerajaan Buddha terbesar di Indonesia yang menguasai jalur perdagangan di Selat Malaka dan sekitarnya dari abad ke-7 hingga ke-14."
+            },
+            {
+                id: 26,
+                topik: "hindu-buddha",
+                soal: "Bahasa yang umum digunakan dalam prasasti peninggalan Kerajaan Sriwijaya adalah...",
+                pilihan: ["Bahasa Sanskerta", "Bahasa Melayu Kuno", "Bahasa Jawa Kuno", "Bahasa Palawa"],
+                jawaban: 1,
+                pembahasan: "Prasasti peninggalan Kerajaan Sriwijaya umumnya menggunakan Bahasa Melayu Kuno, seperti Prasasti Kedukan Bukit, Talang Tuo, dan Kota Kapur."
+            },
+            {
+                id: 27,
+                topik: "hindu-buddha",
+                soal: "Semboyan Bhinneka Tunggal Ika termuat dalam kitab...",
+                pilihan: ["Negarakertagama", "Sutasoma", "Pararaton", "Arjunawiwaha"],
+                jawaban: 1,
+                pembahasan: "Semboyan Bhinneka Tunggal Ika yang berarti 'Berbeda-beda tetapi tetap satu' berasal dari Kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit."
+            },
+            {
+                id: 28,
+                topik: "hindu-buddha",
+                soal: "Yang BUKAN termasuk sektor pendukung ekonomi Kerajaan Kutai adalah...",
+                pilihan: ["Pertanian", "Perdagangan", "Perindustrian modern", "Pertambangan emas"],
+                jawaban: 2,
+                pembahasan: "Perindustrian modern belum berkembang pada masa Kerajaan Kutai. Sektor ekonomi Kutai meliputi: pertanian, perdagangan, dan pertambangan emas."
+            },
+            {
+                id: 29,
+                topik: "hindu-buddha",
+                soal: "Yang BUKAN perbedaan candi Hindu dengan candi Buddha adalah...",
+                pilihan: ["Candi Hindu untuk pemujaan dewa, candi Buddha untuk pemujaan Buddha", "Candi Hindu berbentuk ramping, candi Buddha berbentuk gemuk", "Candi Hindu reliefnya bersifat kontinu, candi Buddha reliefnya bersifat naratif", "Candi Hindu memiliki ratna, candi Buddha memiliki stupa"],
+                jawaban: 1,
+                pembahasan: "Faktanya, candi Hindu (contoh: Prambanan) cenderung ramping, sedangkan candi Buddha (contoh: Borobudur) cenderung gemuk. Jadi pernyataan ini adalah perbedaan yang benar, bukan yang bukan perbedaan."
+            },
+            {
+                id: 30,
+                topik: "hindu-buddha",
+                soal: "Arti istilah maritim dalam konteks kerajaan Sriwijaya adalah...",
+                pilihan: ["Berkaitan dengan daratan", "Berkaitan dengan kelautan", "Berkaitan dengan pertanian", "Berkaitan dengan perdagangan darat"],
+                jawaban: 1,
+                pembahasan: "Istilah maritim berkaitan dengan kelautan. Kerajaan Sriwijaya disebut kerajaan maritim karena kekuatannya terletak pada armada laut dan penguasaan jalur pelayaran."
+            },
+            {
+                id: 31,
+                topik: "hindu-buddha",
+                soal: "Raja Sriwijaya yang memimpin pada masa puncak kejayaan adalah...",
+                pilihan: ["Balaputradewa", "Jayanasa", "Sanjaya", "Kertanegara"],
+                jawaban: 0,
+                pembahasan: "Balaputradewa adalah raja Sriwijaya yang memerintah pada masa puncak kejayaan (abad ke-9). Di bawah pemerintahannya, Sriwijaya menjadi pusat perdagangan dan pendidikan Buddha di Asia Tenggara."
+            },
+            {
+                id: 32,
+                topik: "hindu-buddha",
+                soal: "Kerajaan yang lambangnya berupa Surya Majapahit adalah...",
+                pilihan: ["Sriwijaya", "Kediri", "Majapahit", "Singasari"],
+                jawaban: 2,
+                pembahasan: "Surya Majapahit adalah lambang Kerajaan Majapahit yang berbentuk matahari dengan sinar yang memancar ke segala arah, melambangkan kekuasaan Majapahit yang luas."
+            },
+            {
+                id: 33,
+                topik: "hindu-buddha",
+                soal: "Bentuk akulturasi kepercayaan praaksara dengan masa Hindu-Buddha dapat dilihat dari...",
+                pilihan: ["Punden berundak-undak yang berkembang menjadi candi", "Penggunaan huruf Pallawa", "Pembangunan masjid", "Sistem kasta"],
+                jawaban: 0,
+                pembahasan: "Punden berundak-undak pada masa praaksara (sebagai tempat pemujaan roh nenek moyang) mengalami akulturasi dengan kebudayaan Hindu-Buddha dan berkembang menjadi bentuk candi seperti yang kita kenal sekarang."
+            },
+            
+            // Pengaruh Islam (6 soal)
+            {
+                id: 35,
+                topik: "islam",
+                soal: "Penguasa yang memerintahkan pembangunan Masjid Demak adalah...",
+                pilihan: ["Sultan Agung", "Raden Patah", "Sunan Kalijaga", "Sultan Trenggono"],
+                jawaban: 1,
+                pembahasan: "Masjid Demak dibangun pada masa pemerintahan Raden Patah, sultan pertama Kesultanan Demak, dengan bantuan para Wali Songo."
+            },
+            {
+                id: 36,
+                topik: "islam",
+                soal: "Bukti yang mendukung teori masuknya Islam dari Gujarat adalah...",
+                pilihan: ["Adanya makam Fatimah binti Maimun", "Batu nisan Sultan Malik al-Saleh yang bercorak Gujarat", "Catatan perjalanan Marcopolo", "Prasasti Leran"],
+                jawaban: 1,
+                pembahasan: "Batu nisan Sultan Malik al-Saleh (1297) di Samudera Pasai memiliki corak yang mirip dengan batu nisan di Gujarat, India, yang mendukung teori Gujarat."
+            },
+            {
+                id: 38,
+                topik: "islam",
+                soal: "Pernyataan yang TIDAK tepat terkait masuknya Islam ke Indonesia adalah...",
+                pilihan: ["Islam masuk melalui perdagangan", "Islam disebarkan dengan cara damai", "Islam masuk melalui penaklukan militer", "Islam disebarkan oleh para wali"],
+                jawaban: 2,
+                pembahasan: "Islam masuk ke Indonesia secara damai melalui perdagangan dan dakwah, bukan melalui penaklukan militer seperti yang terjadi di beberapa wilayah lain."
+            },
+            {
+                id: 39,
+                topik: "islam",
+                soal: "Pengaruh Islam pada bidang politik terkait konsep kepemimpinan adalah...",
+                pilihan: ["Raja dianggap sebagai dewa", "Raja bergelar khalifah", "Sistem pemerintahan teokrasi", "Kekuasaan raja mutlak tanpa batas"],
+                jawaban: 1,
+                pembahasan: "Pada masa Islam, raja bergelar sultan atau khalifah (wakil Allah di bumi), berbeda dengan masa Hindu-Buddha di mana raja dianggap sebagai dewa atau keturunan dewa."
+            },
+            {
+                id: 40,
+                topik: "islam",
+                soal: "Sistem yang ditinggalkan pada masa Islam adalah...",
+                pilihan: ["Sistem kasta", "Sistem pemerintahan kerajaan", "Sistem perdagangan", "Sistem pertanian"],
+                jawaban: 0,
+                pembahasan: "Sistem kasta yang berasal dari agama Hindu ditinggalkan pada masa Islam karena ajaran Islam mengajarkan persamaan derajat semua manusia di hadapan Allah."
+            },
+            {
+                id: 4,
+                topik: "islam",
+                soal: "Tokoh yang dikenal sebagai Bapak Pendidikan dan pendiri Indische Partij yang dihukum tanpa pengadilan adalah...",
+                pilihan: ["Douwes Dekker", "Cipto Mangunkusumo", "Suwardi Suryaningrat (Ki Hajar Dewantara)", "H.O.S. Tjokroaminoto"],
+                jawaban: 2,
+                pembahasan: "Suwardi Suryaningrat (Ki Hajar Dewantara) adalah pendiri Indische Partij bersama Douwes Dekker dan Cipto Mangunkusumo. Ia dikenal sebagai Bapak Pendidikan Indonesia dan diasingkan tanpa pengadilan karena tulisannya yang berjudul 'Als ik een Nederlander was'."
+            },
+            
+            // Kolonialisme & Imperialisme (10 soal)
+            {
+                id: 41,
+                topik: "kolonial",
+                soal: "Yang BUKAN termasuk latar belakang utama kolonialisme-imperialisme Barat adalah...",
+                pilihan: ["Semangat 3G (Gold, Glory, Gospel)", "Jatuhnya Konstantinopel ke tangan Turki Utsmani", "Revolusi Industri di Eropa", "Teori Heliosentris Copernicus"],
+                jawaban: 3,
+                pembahasan: "Teori Heliosentris Copernicus tidak berkaitan langsung dengan latar belakang kolonialisme. Latar belakang utamanya: Semangat 3G, jatuhnya Konstantinopel, Revolusi Industri, dan teori merkantilisme."
+            },
+            {
+                id: 42,
+                topik: "kolonial",
+                soal: "Pengertian Gold dalam konteks motif kolonialisme adalah...",
+                pilihan: ["Mencapai kejayaan", "Menyebarkan agama", "Mencari kekayaan", "Mencari tanah jajahan"],
+                jawaban: 2,
+                pembahasan: "Gold (emas) dalam konteks 3G berarti mencari kekayaan, terutama rempah-rempah dan sumber daya alam lainnya yang berharga di wilayah jajahan."
+            },
+            {
+                id: 43,
+                topik: "kolonial",
+                soal: "Kota yang menjadi pusat perdagangan barang berharga dari Timur sebelum jatuhnya Konstantinopel adalah...",
+                pilihan: ["Lisbon", "London", "Konstantinopel", "Venesia"],
+                jawaban: 2,
+                pembahasan: "Konstantinopel (sekarang Istanbul) adalah pusat perdagangan penting yang menghubungkan Eropa dengan Asia sebelum jatuh ke tangan Turki Utsmani tahun 1453."
+            },
+            {
+                id: 44,
+                topik: "kolonial",
+                soal: "Barang yang BUKAN termasuk perdagangan utama di Konstantinopel adalah...",
+                pilihan: ["Rempah-rempah", "Sutra", "Emas dan perak", "Mesin industri"],
+                jawaban: 3,
+                pembahasan: "Mesin industri bukan barang dagangan utama di Konstantinopel pada masa itu. Barang utama: rempah-rempah, sutra, emas, perak, permata, dan barang mewah lainnya dari Timur."
+            },
+            {
+                id: 45,
+                topik: "kolonial",
+                soal: "Istilah pedagang perantara yang membeli barang dari Timur untuk dijual kembali ke Eropa adalah...",
+                pilihan: ["VOC", "Middleman", "Kongsi dagang", "Guild"],
+                jawaban: 1,
+                pembahasan: "Middleman (pedagang perantara) adalah istilah untuk pedagang yang membeli barang dari produsen atau pedagang lain untuk dijual kembali kepada konsumen."
+            },
+            {
+                id: 46,
+                topik: "kolonial",
+                soal: "Ekspedisi, eksplorasi, dan penjelajahan Portugis ke Timur dimulai pada abad...",
+                pilihan: ["Ke-13", "Ke-14", "Ke-15", "Ke-16"],
+                jawaban: 2,
+                pembahasan: "Penjelajahan Portugis ke Timur dimulai pada abad ke-15, dipelopori oleh Pangeran Henry the Navigator. Bartolomeu Dias menemukan Tanjung Harapan tahun 1488, dan Vasco da Gama sampai di India tahun 1498."
+            },
+            {
+                id: 47,
+                topik: "kolonial",
+                soal: "Tokoh penemu Tanjung Harapan di Afrika Selatan adalah...",
+                pilihan: ["Vasco da Gama", "Christopher Columbus", "Bartolomeu Dias", "Ferdinand Magellan"],
+                jawaban: 2,
+                pembahasan: "Bartolomeu Dias adalah penjelajah Portugis yang pertama kali berlayar mengelilingi Tanjung Harapan di ujung selatan Afrika pada tahun 1488."
+            },
+            {
+                id: 48,
+                topik: "kolonial",
+                soal: "Tahun Portugis berhasil berlabuh di India adalah...",
+                pilihan: ["1492", "1498", "1511", "1521"],
+                jawaban: 1,
+                pembahasan: "Vasco da Gama, penjelajah Portugis, berhasil sampai di India (Kalikut) pada tahun 1498, membuka jalur laut langsung dari Eropa ke India."
+            },
+            {
+                id: 49,
+                topik: "kolonial",
+                soal: "Teori ekonomi yang menyatakan kesejahteraan negara ditentukan oleh volume perdagangan global adalah...",
+                pilihan: ["Kapitalisme", "Sosialisme", "Merkantilisme", "Fisiokrat"],
+                jawaban: 2,
+                pembahasan: "Merkantilisme adalah teori ekonomi yang dominan di Eropa abad 16-18 yang menyatakan bahwa kesejahteraan suatu negara ditentukan oleh jumlah logam mulia (emas dan perak) yang dimiliki, dan untuk mendapatkannya harus meningkatkan ekspor dan mengurangi impor."
+            },
+            {
+                id: 50,
+                topik: "kolonial",
+                soal: "Sistem ekonomi yang menekankan peningkatan ekspor dan pembatasan impor adalah...",
+                pilihan: ["Sistem ekonomi liberal", "Sistem ekonomi merkantilisme", "Sistem ekonomi feodal", "Sistem ekonomi pasar bebas"],
+                jawaban: 1,
+                pembahasan: "Sistem ekonomi merkantilisme menekankan pentingnya meningkatkan ekspor dan membatasi impor untuk mendapatkan lebih banyak logam mulia (emas dan perak) sebagai ukuran kekayaan negara."
+            }
+        ];
+
+        // Fungsi untuk menampilkan section tertentu
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('materi').classList.add('hidden');
+            document.getElementById('latihan').classList.add('hidden');
+            
+            // Tampilkan section yang dipilih
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Jika menampilkan latihan, muat soal
+            if (sectionId === 'latihan') {
+                loadSoal();
+            }
+            
+            return false;
+        }
+
+        // Fungsi untuk menampilkan materi tertentu
+        function showMateri(materiId) {
+            showSection('materi');
+            
+            // Sembunyikan semua materi
+            const materiContents = document.querySelectorAll('.materi-content');
+            materiContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Tampilkan materi yang dipilih
+            document.getElementById('materi-' + materiId).classList.remove('hidden');
+            
+            // Update progress bar
+            const progressBar = document.getElementById('materi-progress');
+            let progress = 0;
+            
+            switch(materiId) {
+                case 'konsep-dasar': progress = 20; break;
+                case 'metodologi': progress = 40; break;
+                case 'hindu-buddha': progress = 60; break;
+                case 'islam': progress = 80; break;
+                case 'kolonial': progress = 100; break;
+            }
+            
+            progressBar.style.width = progress + '%';
+            
+            return false;
+        }
+
+        // Fungsi untuk memuat soal
+        function loadSoal(filterTopik = 'all') {
+            const container = document.getElementById('soal-container');
+            container.innerHTML = '';
+            
+            let filteredSoal = soalData;
+            if (filterTopik !== 'all') {
+                filteredSoal = soalData.filter(soal => soal.topik === filterTopik);
+            }
+            
+            // Update progress bar
+            const progressBar = document.getElementById('soal-progress');
+            progressBar.style.width = '0%';
+            
+            // Tampilkan setiap soal
+            filteredSoal.forEach((soal, index) => {
+                const soalElement = document.createElement('div');
+                soalElement.className = 'soal-item';
+                soalElement.innerHTML = `
+                    <div class="soal-text">${index + 1}. ${soal.soal}</div>
+                    <div class="pilihan">
+                        <label>
+                            <input type="radio" name="soal-${soal.id}" value="0">
+                            <span>A. ${soal.pilihan[0]}</span>
+                        </label>
+                    </div>
+                    <div class="pilihan">
+                        <label>
+                            <input type="radio" name="soal-${soal.id}" value="1">
+                            <span>B. ${soal.pilihan[1]}</span>
+                        </label>
+                    </div>
+                    <div class="pilihan">
+                        <label>
+                            <input type="radio" name="soal-${soal.id}" value="2">
+                            <span>C. ${soal.pilihan[2]}</span>
+                        </label>
+                    </div>
+                    <div class="pilihan">
+                        <label>
+                            <input type="radio" name="soal-${soal.id}" value="3">
+                            <span>D. ${soal.pilihan[3]}</span>
+                        </label>
+                    </div>
+                    <button class="btn btn-check" onclick="checkAnswer(${soal.id})">Periksa Jawaban</button>
+                    <div id="hasil-${soal.id}" class="hasil"></div>
+                `;
+                container.appendChild(soalElement);
+            });
+            
+            // Update total soal
+            document.getElementById('total-soal').textContent = filteredSoal.length;
+        }
+
+        // Fungsi untuk memeriksa jawaban satu soal
+        function checkAnswer(soalId) {
+            const selectedOption = document.querySelector(`input[name="soal-${soalId}"]:checked`);
+            const hasilDiv = document.getElementById(`hasil-${soalId}`);
+            
+            if (!selectedOption) {
+                hasilDiv.textContent = "Silakan pilih jawaban terlebih dahulu!";
+                hasilDiv.className = "hasil salah";
+                hasilDiv.style.display = "block";
+                return;
+            }
+            
+            const soal = soalData.find(s => s.id === soalId);
+            const userAnswer = parseInt(selectedOption.value);
+            
+            if (userAnswer === soal.jawaban) {
+                hasilDiv.innerHTML = `<strong>Benar!</strong> Jawaban Anda tepat.`;
+                hasilDiv.className = "hasil benar";
+            } else {
+                const jawabanBenar = soal.pilihan[soal.jawaban];
+                const hurufJawaban = String.fromCharCode(65 + soal.jawaban);
+                hasilDiv.innerHTML = `<strong>Salah.</strong> Jawaban yang benar adalah ${hurufJawaban}. ${jawabanBenar}`;
+                hasilDiv.className = "hasil salah";
+            }
+            
+            // Tambahkan pembahasan
+            hasilDiv.innerHTML += `<div class="pembahasan"><strong>Pembahasan:</strong> ${soal.pembahasan}</div>`;
+            hasilDiv.style.display = "block";
+            
+            // Update progress bar
+            updateSoalProgress();
+        }
+
+        // Fungsi untuk memeriksa semua jawaban
+        function checkAllAnswers() {
+            let score = 0;
+            const totalSoal = soalData.length;
+            
+            soalData.forEach(soal => {
+                const selectedOption = document.querySelector(`input[name="soal-${soal.id}"]:checked`);
+                if (selectedOption && parseInt(selectedOption.value) === soal.jawaban) {
+                    score++;
+                }
+                
+                // Tampilkan hasil untuk setiap soal
+                checkAnswer(soal.id);
+            });
+            
+            // Tampilkan skor
+            const scoreContainer = document.getElementById('score-container');
+            const scoreElement = document.getElementById('score');
+            const scoreMessage = document.getElementById('score-message');
+            
+            scoreElement.textContent = score;
+            scoreContainer.style.display = "block";
+            
+            // Berikan pesan berdasarkan skor
+            const percentage = (score / totalSoal) * 100;
+            if (percentage >= 80) {
+                scoreMessage.textContent = "Luar biasa! Anda menguasai materi dengan baik.";
+                scoreMessage.style.color = "var(--success)";
+            } else if (percentage >= 60) {
+                scoreMessage.textContent = "Bagus! Namun masih perlu belajar lebih giat.";
+                scoreMessage.style.color = "var(--warning)";
+            } else {
+                scoreMessage.textContent = "Anda perlu belajar lebih giat lagi. Pelajari kembali materi yang belum dikuasai.";
+                scoreMessage.style.color = "var(--accent)";
+            }
+            
+            // Update progress bar
+            updateSoalProgress();
+        }
+
+        // Fungsi untuk mengupdate progress bar soal
+        function updateSoalProgress() {
+            let answered = 0;
+            const totalSoal = soalData.length;
+            
+            soalData.forEach(soal => {
+                const selectedOption = document.querySelector(`input[name="soal-${soal.id}"]:checked`);
+                if (selectedOption) {
+                    answered++;
+                }
+            });
+            
+            const progress = (answered / totalSoal) * 100;
+            const progressBar = document.getElementById('soal-progress');
+            progressBar.style.width = progress + '%';
+            
+            // Update teks progress
+            document.querySelector('.progress-text').textContent = 
+                `Anda telah menjawab ${answered} dari ${totalSoal} soal (${Math.round(progress)}%)`;
+        }
+
+        // Fungsi untuk mereset jawaban
+        function resetAnswers() {
+            // Reset semua pilihan
+            const allInputs = document.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(input => {
+                input.checked = false;
+            });
+            
+            // Sembunyikan semua hasil
+            const allHasil = document.querySelectorAll('.hasil');
+            allHasil.forEach(hasil => {
+                hasil.style.display = "none";
+            });
+            
+            // Sembunyikan skor
+            document.getElementById('score-container').style.display = "none";
+            
+            // Reset progress bar
+            const progressBar = document.getElementById('soal-progress');
+            progressBar.style.width = '0%';
+            document.querySelector('.progress-text').textContent = 
+                "Jawab soal-soal berikut untuk menguji pemahaman Anda";
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Muat soal saat pertama kali
+            loadSoal();
+            
+            // Tambahkan event listener untuk radio button
+            document.addEventListener('change', function(e) {
+                if (e.target.type === 'radio') {
+                    updateSoalProgress();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
